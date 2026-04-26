@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Cinzel:wght@700&amp;family=DM+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#fcf8fa",
+                        "surface-bright": "#fcf8fa",
+                        "primary": "#000000",
+                        "tertiary-fixed": "#a5f0e6",
+                        "primary-fixed": "#dfe1f5",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c6cc",
+                        "on-tertiary-fixed": "#00201d",
+                        "on-surface": "#1c1b1c",
+                        "surface-dim": "#dcd9da",
+                        "tertiary-container": "#00201d",
+                        "on-tertiary-container": "#459087",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#808394",
+                        "on-primary-fixed": "#171b29",
+                        "inverse-surface": "#313031",
+                        "primary-container": "#171b29",
+                        "on-secondary-container": "#795f2b",
+                        "surface-variant": "#e5e2e3",
+                        "on-surface-variant": "#46464c",
+                        "surface-container-highest": "#e5e2e3",
+                        "inverse-primary": "#c3c5d8",
+                        "on-secondary-fixed": "#261900",
+                        "outline": "#77767d",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#e4c285",
+                        "tertiary-fixed-dim": "#8ad4ca",
+                        "surface-tint": "#5a5e6e",
+                        "primary-fixed-dim": "#c3c5d8",
+                        "background": "#fcf8fa",
+                        "secondary-fixed": "#ffdea4",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#fedb9b",
+                        "on-primary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f6f3f4",
+                        "on-secondary-fixed-variant": "#5a4312",
+                        "on-primary-fixed-variant": "#424655",
+                        "secondary": "#745a27",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "surface-container": "#f0edee",
+                        "on-background": "#1c1b1c",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f3f0f1",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#ebe7e8",
+                        "tertiary": "#000000",
+                        "brand-gold": "#c9a96e",
+                        "brand-navy": "#090d1a",
+                        "brand-teal": "#7ec8be"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "stack-lg": "3rem",
+                        "gutter": "2rem",
+                        "container-max": "1280px",
+                        "section-padding-y": "8rem",
+                        "stack-md": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["DM Sans"],
+                        "body-lg": ["DM Sans"],
+                        "h2-subtitle": ["Cinzel"],
+                        "h1": ["Cormorant Garamond"],
+                        "label-caps": ["DM Sans"],
+                        "display-hero": ["Cormorant Garamond"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(9, 13, 26, 0.84), rgba(9, 13, 26, 0.56));
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+        }
+        .site-nav {
+            transition: transform .32s ease, opacity .32s ease;
+            will-change: transform, opacity;
+        }
+        .site-nav.is-hidden {
+            transform: translateY(-130%);
+            opacity: 0;
+        }
+        .site-nav .nav-shell {
+            transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+            border-radius: 14px;
+            padding: 14px 20px;
+            background: rgba(9, 13, 26, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .site-nav.is-solid .nav-shell {
+            background: rgba(245, 242, 237, 0.96);
+            border-color: rgba(13, 21, 37, 0.12);
+            box-shadow: 0 10px 28px rgba(9, 13, 26, 0.10);
+        }
+        .site-nav .brand-main,
+        .site-nav .brand-sub,
+        .site-nav .nav-link,
+        .site-nav .nav-toggle {
+            transition: color .25s ease;
+        }
+        .site-nav.is-solid .brand-main { color: #0d1525 !important; }
+        .site-nav.is-solid .brand-sub { color: rgba(13, 21, 37, 0.72) !important; }
+        .site-nav.is-solid .nav-link { color: #0d1525 !important; }
+        .site-nav.is-solid .nav-link:hover { color: #c9a96e !important; }
+        .site-nav.is-solid .nav-link.text-amber-600 { color: #c9a96e !important; }
+        .site-nav.is-solid .nav-toggle { color: #0d1525 !important; }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface selection:bg-brand-gold/30">
+<nav class="site-nav fixed top-3 md:top-4 w-full z-50 px-4 md:px-8 py-4 bg-transparent">
+<div class="nav-shell flex justify-between items-center max-w-[1280px] mx-auto w-full gap-4">
+<a class="flex flex-col leading-none" href="index.html">
+<span class="brand-main font-serif text-[1.55rem] font-semibold tracking-[0.12em] text-white uppercase">ORTO<span class="text-[#c9a96e]">PECTUS</span></span>
+<span class="brand-sub mt-1 font-sans text-[0.55rem] tracking-[0.24em] text-white/75 uppercase">Clínica Integral y Estética Torácica</span>
+</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="index.html">Inicio</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-amber-600 dark:text-amber-500 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-amber-600 after:rounded-full" href="servicios.html">Servicios</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="nosotros.html">Nosotros</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="contacto.html">Contacto</a>
+</div>
+<a href="contacto.html" class="hidden md:inline-flex bg-[#c9a96e] text-primary-container px-8 py-3 rounded-full font-label-caps text-label-caps hover:opacity-80 transition-all duration-300">Agendar Cita</a>
+<details class="md:hidden relative">
+<summary class="nav-toggle list-none cursor-pointer text-white text-xs uppercase tracking-widest font-bold">Menú</summary>
+<div class="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200/70 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 shadow-xl p-2 flex flex-col">
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="index.html">Inicio</a>
+<a class="px-3 py-2 rounded-lg text-amber-600 font-semibold text-sm" href="servicios.html">Servicios</a>
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="nosotros.html">Nosotros</a>
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="contacto.html">Contacto</a>
+<a class="mt-1 px-3 py-2 rounded-full bg-[#c9a96e] text-primary-container text-xs uppercase tracking-widest font-bold text-center" href="contacto.html">Agendar Cita</a>
+</div>
+</details>
+</div>
+</nav>
+<main class="pt-0">
+<!-- Hero Section -->
+<section class="js-hero relative min-h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Modern operating room with advanced medical equipment and soft clinical lighting" src="assets/images/nostros/quirofano-moderno.avif"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-gutter w-full flex justify-center">
+<div class="max-w-3xl text-center">
+<h2 class="text-brand-gold font-h2-subtitle mb-4">Excelencia Médica</h2>
+<h1 class="text-white font-display-hero text-5xl md:text-7xl lg:text-8xl leading-[0.96] mb-6">
+                        Nuestros <span class="italic font-normal">Servicios</span>
+</h1>
+<p class="text-surface-variant text-body-lg max-w-xl mx-auto mb-10 leading-relaxed">
+                        Cirugía de tórax avanzada y tratamientos especializados con los más altos estándares de excelencia médica y estética.
+                    </p>
+<div class="flex flex-wrap gap-4 justify-center">
+<button class="bg-brand-gold text-brand-navy px-10 py-4 rounded-full font-bold tracking-widest uppercase hover:scale-105 transition-transform">
+                            Agendar Cita
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Service Cluster Section -->
+<section class="py-section-padding-y max-w-container-max mx-auto px-gutter">
+<!-- Pectus Cluster -->
+<div class="grid md:grid-cols-2 gap-20 items-center mb-stack-lg lg:mb-40">
+<div class="order-2 md:order-1">
+<span class="text-brand-teal font-label-caps uppercase tracking-[0.2em] mb-4 block">Especialidad Principal</span>
+<h2 class="font-h1 text-5xl mb-6 text-brand-navy">Pectus <span class="italic text-brand-gold">Excavatum y Carinatum</span></h2>
+<p class="text-on-surface-variant text-body-lg mb-8 leading-relaxed">
+                        Contamos con las técnicas más avanzadas para la corrección de deformidades torácicas, incluyendo el procedimiento de Nuss (mínimamente invasivo) y la técnica de Ravitch modificada para resultados funcionales y estéticos excepcionales.
+                    </p>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-brand-teal" data-icon="check_circle">check_circle</span>
+<span class="font-bold text-brand-navy">Recuperación acelerada</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-brand-teal" data-icon="check_circle">check_circle</span>
+<span class="font-bold text-brand-navy">Mínima invasión</span>
+</li>
+</ul>
+<button class="border-2 border-brand-navy text-brand-navy px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-brand-navy hover:text-white transition-all">
+                        Ver Detalles
+                    </button>
+</div>
+<div class="order-1 md:order-2">
+<div class="rounded-xl overflow-hidden shadow-2xl transition-transform duration-500">
+<img class="w-full aspect-[4/5] object-cover" data-alt="Pectus excavatum clinical photo" src="assets/images/condiciones/pectus-excavatum.avif"/>
+</div>
+</div>
+</div>
+<!-- Poland Syndrome -->
+<div class="grid md:grid-cols-2 gap-20 items-center mb-stack-lg lg:mb-40">
+<div class="relative">
+<div class="rounded-xl overflow-hidden shadow-2xl transition-transform duration-500">
+<img class="w-full aspect-[4/5] object-cover" data-alt="Poland syndrome clinical image" src="assets/images/condiciones/poland.avif"/>
+</div>
+<div class="absolute -bottom-10 -right-10 bg-brand-navy p-8 rounded-xl hidden lg:block text-white">
+<p class="font-h2-subtitle text-2xl text-brand-gold">Personalizado</p>
+<p class="text-sm uppercase tracking-widest opacity-70">Protocolos exclusivos</p>
+</div>
+</div>
+<div>
+<span class="text-brand-teal font-label-caps uppercase tracking-[0.2em] mb-4 block">Malformaciones Congénitas</span>
+<h2 class="font-h1 text-5xl mb-6 text-brand-navy">Síndrome de <span class="italic text-brand-gold">Poland</span></h2>
+<p class="text-on-surface-variant text-body-lg mb-8 leading-relaxed">
+                        Un enfoque integral que combina la reconstrucción de la pared torácica con técnicas estéticas avanzadas para restaurar la simetría y la confianza. Utilizamos implantes personalizados y transferencia de tejido graso de última generación.
+                    </p>
+<button class="bg-brand-navy text-white px-8 py-3 rounded-full font-bold uppercase tracking-widest hover:bg-brand-gold transition-all">
+                        Consultar Especialista
+                    </button>
+</div>
+</div>
+<!-- Service Grid (Secondary Services) -->
+<div class="pt-20">
+<div class="text-center mb-20">
+<h2 class="font-h2-subtitle text-brand-navy text-3xl mb-4">Áreas de Especialidad</h2>
+<div class="w-20 h-1 bg-brand-gold mx-auto"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Tumoraciones -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant hover:shadow-xl transition-shadow group overflow-hidden">
+<div class="h-44 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" src="assets/images/condiciones/reconstruccion.avif" alt="Tumoraciones de pared"/>
+</div>
+<div class="p-10">
+<div class="size-14 bg-surface-container rounded-full flex items-center justify-center mb-8 group-hover:bg-brand-teal/20 transition-colors">
+<span class="material-symbols-outlined text-brand-navy" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<h3 class="font-h2-subtitle text-xl mb-4">Tumoraciones de Pared</h3>
+<p class="text-on-surface-variant mb-6">Diagnóstico y resección quirúrgica precisa de tumores benignos y malignos en la estructura torácica.</p>
+<a class="text-brand-navy font-bold text-sm tracking-widest uppercase flex items-center gap-2 hover:text-brand-gold" href="contacto.html">
+                            Saber más <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Trauma Torácico -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant hover:shadow-xl transition-shadow group overflow-hidden">
+<div class="h-44 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" src="assets/images/condiciones/trauma.avif" alt="Trauma torácico"/>
+</div>
+<div class="p-10">
+<div class="size-14 bg-surface-container rounded-full flex items-center justify-center mb-8 group-hover:bg-brand-teal/20 transition-colors">
+<span class="material-symbols-outlined text-brand-navy" data-icon="medical_services">medical_services</span>
+</div>
+<h3 class="font-h2-subtitle text-xl mb-4">Trauma Torácico</h3>
+<p class="text-on-surface-variant mb-6">Atención de urgencia y reconstructiva para lesiones traumáticas complejas en costillas y esternón.</p>
+<a class="text-brand-navy font-bold text-sm tracking-widest uppercase flex items-center gap-2 hover:text-brand-gold" href="contacto.html">
+                            Saber más <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Hiperhidrosis -->
+<div class="bg-white rounded-xl shadow-sm border border-outline-variant hover:shadow-xl transition-shadow group overflow-hidden">
+<div class="h-44 overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" src="assets/images/condiciones/hiperhidrosis.avif" alt="Hiperhidrosis"/>
+</div>
+<div class="p-10">
+<div class="size-14 bg-surface-container rounded-full flex items-center justify-center mb-8 group-hover:bg-brand-teal/20 transition-colors">
+<span class="material-symbols-outlined text-brand-navy" data-icon="water_drop">water_drop</span>
+</div>
+<h3 class="font-h2-subtitle text-xl mb-4">Hiperhidrosis</h3>
+<p class="text-on-surface-variant mb-6">Simpatectomía torácica por videocirugía para el tratamiento definitivo de la sudoración excesiva.</p>
+<a class="text-brand-navy font-bold text-sm tracking-widest uppercase flex items-center gap-2 hover:text-brand-gold" href="contacto.html">
+                            Saber más <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Proof / Results -->
+<section class="bg-brand-navy text-white py-24 relative overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="max-w-3xl mb-14">
+<span class="text-brand-gold font-label-caps uppercase tracking-[0.2em] mb-4 block">Confianza clínica</span>
+<h2 class="font-h1 text-5xl md:text-6xl mb-5">Resultados que sostienen la decisión</h2>
+<p class="text-surface-variant/80 text-body-lg max-w-2xl leading-relaxed">Una experiencia quirúrgica premium necesita algo más que una lista de procedimientos: necesita prueba visual, narrativa clara y un mensaje de seguridad coherente.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="rounded-2xl overflow-hidden bg-[#11192a] border border-white/10 shadow-[0_22px_60px_rgba(0,0,0,0.25)]">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover" src="assets/images/condiciones/reconstruccion.avif" alt="Reconstrucción de pared torácica"/>
+</div>
+<div class="p-7">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-brand-gold mb-2">Reconstrucción</p>
+<h3 class="font-h2-subtitle text-2xl mb-3">Pared torácica compleja</h3>
+<p class="text-white/75 text-body-md leading-relaxed">Planificación funcional y estética con una imagen clínica más contundente y confiable.</p>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden bg-[#11192a] border border-white/10 shadow-[0_22px_60px_rgba(0,0,0,0.25)]">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover" src="assets/images/condiciones/injertos.avif" alt="Injertos costales"/>
+</div>
+<div class="p-7">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-brand-gold mb-2">Injertos</p>
+<h3 class="font-h2-subtitle text-2xl mb-3">Cartílago costal autólogo</h3>
+<p class="text-white/75 text-body-md leading-relaxed">Precisión, discreción y uso de material propio del paciente con enfoque reconstructivo real.</p>
+</div>
+</div>
+<div class="rounded-2xl overflow-hidden bg-[#11192a] border border-white/10 shadow-[0_22px_60px_rgba(0,0,0,0.25)]">
+<div class="h-52 overflow-hidden">
+<img class="w-full h-full object-cover" src="assets/images/condiciones/dolor.avif" alt="Manejo del dolor torácico"/>
+</div>
+<div class="p-7">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-brand-gold mb-2">Dolor</p>
+<h3 class="font-h2-subtitle text-2xl mb-3">Control y alivio duradero</h3>
+<p class="text-white/75 text-body-md leading-relaxed">Un cierre más editorial para la página y una señal más fuerte de especialización integral.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 flex flex-col md:flex-row items-center gap-4">
+<a class="inline-flex items-center justify-center rounded-full bg-brand-gold text-brand-navy px-8 py-4 font-bold uppercase tracking-widest hover:scale-105 transition-transform" href="contacto.html">Solicitar valoración</a>
+<span class="text-white/70 text-sm">Respuesta inicial en menos de 24 horas.</span>
+</div>
+</div>
+</section>
+<!-- Aesthetic Reconstruction Highlight -->
+<section class="bg-brand-navy text-white py-24 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-10 pointer-events-none">
+<svg class="w-full h-full" viewbox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+<path d="M44.7,-76.4C58.2,-69.2,70.1,-58.5,77.4,-45.3C84.7,-32.1,87.4,-16,86.6,-0.5C85.7,15.1,81.3,30.2,73.1,43.1C64.9,56,53,66.7,39.3,74C25.5,81.4,10,85.5,-5.1,88.4C-20.2,91.3,-35,93,-47.8,87.3C-60.6,81.6,-71.4,68.5,-78.9,54.1C-86.4,39.7,-90.6,24,-91.3,8.3C-92,-7.4,-89.2,-23.2,-81.9,-37C-74.6,-50.8,-62.8,-62.6,-49.2,-69.8C-35.6,-77,-20.1,-79.6,-2.4,-75.4C15.3,-71.2,31.2,-83.6,44.7,-76.4Z" fill="#c9a96e" transform="translate(100 100)"></path>
+</svg>
+</div>
+<div class="max-w-container-max mx-auto px-gutter relative z-10">
+<div class="max-w-3xl">
+<h2 class="font-h1 text-6xl mb-12">Remodelación <span class="italic text-brand-gold">Costal y Estética</span></h2>
+<div class="grid md:grid-cols-2 gap-12 mb-16">
+<div class="space-y-6">
+<h4 class="font-h2-subtitle text-brand-gold flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+                                Injertos Costales
+                            </h4>
+<p class="text-surface-variant/80">Especialistas en la obtención y modelado de cartílago costal para reconstrucciones faciales y nasales de alta complejidad.</p>
+</div>
+<div class="space-y-6">
+<h4 class="font-h2-subtitle text-brand-gold flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="straighten">straighten</span>
+                                Manejo del Dolor
+                            </h4>
+<p class="text-surface-variant/80">Protocolos avanzados de analgesia multimodal y bloqueos nerviosos para una experiencia postoperatoria indolora.</p>
+</div>
+</div>
+<button class="bg-brand-gold text-brand-navy px-12 py-4 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform flex items-center gap-4">
+                        Consultar sobre Reconstrucción
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-section-padding-y text-center max-w-4xl mx-auto px-gutter">
+<h2 class="text-brand-navy font-h1 text-5xl md:text-6xl mb-8">Comience su <span class="italic text-brand-gold">Transformación</span></h2>
+<p class="text-body-lg text-on-surface-variant mb-12">Cada paciente es único. Nuestro equipo multidisciplinario evalúa cada caso para ofrecer la solución más precisa y segura.</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="w-full md:w-auto bg-brand-navy text-white px-12 py-5 rounded-full font-bold uppercase tracking-widest shadow-lg hover:bg-brand-gold transition-colors">
+                    Agendar consulta inicial
+                </button>
+<div class="flex items-center gap-4 py-2">
+<div class="flex -space-x-4">
+<img class="size-12 rounded-full border-4 border-white object-cover" data-alt="ORTOPECTUS surgeon portrait" src="assets/images/nostros/perfil-cirujano.avif"/>
+<img class="size-12 rounded-full border-4 border-white object-cover" data-alt="ORTOPECTUS doctor portrait" src="assets/images/nostros/doctor-portrait-pexels-03.jpg"/>
+<img class="size-12 rounded-full border-4 border-white object-cover" data-alt="ORTOPECTUS clinical doctor portrait" src="assets/images/nostros/doctor-portrait-pexels-01.jpg"/>
+</div>
+<span class="text-brand-navy font-bold">+2,000 Pacientes exitosos</span>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-slate-950 pt-20 pb-10 px-8 w-full border-t border-amber-500/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-[1280px] mx-auto">
+<div>
+<span class="font-serif text-xl text-white tracking-widest mb-4 block">ORTOPECTUS</span>
+<p class="font-sans text-slate-400 text-sm leading-relaxed">Especialistas en deformidades torácicas, reconstrucción, trauma y estética funcional con técnicas de mínima invasión.</p>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Navegación</h4>
+<ul class="space-y-3">
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="index.html">Inicio</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="servicios.html">Servicios</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="nosotros.html">Nosotros</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="contacto.html">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Especialidades</h4>
+<ul class="space-y-3">
+<li class="font-sans text-slate-400 text-sm">Pectus Excavatum y Carinatum</li>
+<li class="font-sans text-slate-400 text-sm">Síndrome de Poland</li>
+<li class="font-sans text-slate-400 text-sm">Reconstrucción y Trauma</li>
+<li class="font-sans text-slate-400 text-sm">Injertos y Remodelación</li>
+<li class="font-sans text-slate-400 text-sm">Dolor e Hiperhidrosis</li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Contacto</h4>
+<ul class="space-y-3 text-slate-400 text-sm">
+<li>+52 (55) 1234 5678</li>
+<li>contacto@ortopectus.com</li>
+<li>Ciudad de México, México</li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-sans text-slate-500 text-xs text-center md:text-left">© 2025 ORTOPECTUS. Todos los derechos reservados.</p>
+<div class="flex gap-6 text-[10px] uppercase tracking-widest text-slate-600">
+<span>Aviso de Privacidad</span>
+<span>Términos y Condiciones</span>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  const hero = document.querySelector('.js-hero');
+  let lastY = window.scrollY;
+  let ticking = false;
+  const updateNav = () => {
+    const y = window.scrollY;
+    const heroLimit = hero ? Math.max(120, hero.offsetTop + hero.offsetHeight - 120) : 120;
+    nav.classList.toggle('is-solid', y > heroLimit);
+    if (y <= 20) nav.classList.remove('is-hidden');
+    else if (y > lastY + 6) nav.classList.add('is-hidden');
+    else if (y < lastY - 6) nav.classList.remove('is-hidden');
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateNav);
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+})();
+</script>
+</body></html>

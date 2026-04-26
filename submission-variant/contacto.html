@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=DM+Sans:wght@400;500;700&amp;family=Cinzel:wght@700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#171b29",
+                      "on-secondary-fixed": "#261900",
+                      "secondary-container": "#fedb9b",
+                      "surface-dim": "#dcd9da",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f6f3f4",
+                      "surface-tint": "#5a5e6e",
+                      "inverse-surface": "#313031",
+                      "on-tertiary-fixed-variant": "#005049",
+                      "surface": "#fcf8fa",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#00201d",
+                      "secondary-fixed": "#ffdea4",
+                      "on-primary-fixed-variant": "#424655",
+                      "secondary": "#745a27",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-fixed-variant": "#5a4312",
+                      "tertiary-container": "#00201d",
+                      "primary-fixed": "#dfe1f5",
+                      "on-surface": "#1c1b1c",
+                      "on-background": "#1c1b1c",
+                      "background": "#fcf8fa",
+                      "outline-variant": "#c7c6cc",
+                      "primary-fixed-dim": "#c3c5d8",
+                      "on-surface-variant": "#46464c",
+                      "surface-container": "#f0edee",
+                      "secondary-fixed-dim": "#e4c285",
+                      "surface-variant": "#e5e2e3",
+                      "inverse-primary": "#c3c5d8",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#fcf8fa",
+                      "primary": "#000000",
+                      "on-primary-fixed": "#171b29",
+                      "on-tertiary-container": "#459087",
+                      "on-primary-container": "#808394",
+                      "tertiary-fixed-dim": "#8ad4ca",
+                      "on-secondary-container": "#795f2b",
+                      "inverse-on-surface": "#f3f0f1",
+                      "surface-container-high": "#ebe7e8",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "surface-container-highest": "#e5e2e3",
+                      "outline": "#77767d",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#000000",
+                      "tertiary-fixed": "#a5f0e6",
+                      "brand-gold": "#c9a96e",
+                      "brand-blue": "#3fa9f5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "2rem",
+                      "xl": "3rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "0.5rem",
+                      "gutter": "2rem",
+                      "container-max": "1280px",
+                      "stack-lg": "3rem",
+                      "stack-md": "1.5rem",
+                      "section-padding-y": "8rem"
+              },
+              "fontFamily": {
+                      "label-caps": ["DM Sans"],
+                      "body-lg": ["DM Sans"],
+                      "h1": ["Cormorant Garamond"],
+                      "h2-subtitle": ["Cinzel"],
+                      "display-hero": ["Cormorant Garamond"],
+                      "body-md": ["DM Sans"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "h1": ["48px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "h2-subtitle": ["18px", {"lineHeight": "1.4", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "display-hero": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .contact-hero-img {
+            filter: brightness(0.58) saturate(0.95);
+        }
+        .contact-hero-vignette {
+            box-shadow: inset 0 0 0 9999px rgba(9, 13, 26, 0.18), inset 0 -120px 120px rgba(9, 13, 26, 0.34);
+        }
+        .site-nav {
+            transition: transform .32s ease, opacity .32s ease;
+            will-change: transform, opacity;
+        }
+        .site-nav.is-hidden {
+            transform: translateY(-130%);
+            opacity: 0;
+        }
+        .site-nav .nav-shell {
+            transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease;
+            border-radius: 14px;
+            padding: 14px 20px;
+            background: rgba(9, 13, 26, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .site-nav.is-solid .nav-shell {
+            background: rgba(245, 242, 237, 0.96);
+            border-color: rgba(13, 21, 37, 0.12);
+            box-shadow: 0 10px 28px rgba(9, 13, 26, 0.10);
+        }
+        .site-nav .brand-main,
+        .site-nav .brand-sub,
+        .site-nav .nav-link,
+        .site-nav .nav-toggle {
+            transition: color .25s ease;
+        }
+        .site-nav.is-solid .brand-main { color: #0d1525 !important; }
+        .site-nav.is-solid .brand-sub { color: rgba(13, 21, 37, 0.72) !important; }
+        .site-nav.is-solid .nav-link { color: #0d1525 !important; }
+        .site-nav.is-solid .nav-link:hover { color: #c9a96e !important; }
+        .site-nav.is-solid .nav-link.text-amber-600 { color: #c9a96e !important; }
+        .site-nav.is-solid .nav-toggle { color: #0d1525 !important; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- Header Navigation -->
+<nav class="site-nav fixed top-3 md:top-4 w-full z-50 px-4 md:px-8 py-4 bg-transparent">
+<div class="nav-shell flex justify-between items-center max-w-[1280px] mx-auto w-full gap-4">
+<a class="flex flex-col leading-none" href="index.html">
+<span class="brand-main font-serif text-[1.55rem] font-semibold tracking-[0.12em] text-white uppercase">ORTO<span class="text-[#c9a96e]">PECTUS</span></span>
+<span class="brand-sub mt-1 font-sans text-[0.55rem] tracking-[0.24em] text-white/75 uppercase">Clínica Integral y Estética Torácica</span>
+</a>
+<div class="hidden md:flex gap-8 items-center">
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="index.html">Inicio</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="servicios.html">Servicios</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-white/80 hover:text-[#c9a96e] transition-colors" href="nosotros.html">Nosotros</a>
+<a class="nav-link font-serif uppercase tracking-widest text-sm text-amber-600 dark:text-amber-500 font-bold relative after:content-[''] after:absolute after:-bottom-1 after:left-1/2 after:-translate-x-1/2 after:w-1 after:h-1 after:bg-amber-600 after:rounded-full" href="contacto.html">Contacto</a>
+</div>
+<a href="contacto.html" class="hidden md:inline-flex bg-[#c9a96e] text-primary-container px-8 py-3 rounded-full font-label-caps text-label-caps hover:opacity-80 transition-all duration-300">Agendar Cita</a>
+<details class="md:hidden relative">
+<summary class="nav-toggle list-none cursor-pointer text-white text-xs uppercase tracking-widest font-bold">Menú</summary>
+<div class="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200/70 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 shadow-xl p-2 flex flex-col">
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="index.html">Inicio</a>
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="servicios.html">Servicios</a>
+<a class="px-3 py-2 rounded-lg text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-100 dark:hover:bg-slate-800" href="nosotros.html">Nosotros</a>
+<a class="px-3 py-2 rounded-lg text-amber-600 font-semibold text-sm" href="contacto.html">Contacto</a>
+<a class="mt-1 px-3 py-2 rounded-full bg-[#c9a96e] text-primary-container text-xs uppercase tracking-widest font-bold text-center" href="contacto.html">Agendar Cita</a>
+</div>
+</details>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="js-hero relative min-h-screen flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0 contact-hero-vignette">
+<img class="contact-hero-img w-full h-full object-cover" alt="Recepción clínica moderna" src="../assets/images/contactanos/hero-recepcion.avif"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#090d1a]/92 via-[#090d1a]/76 to-[#090d1a]/42"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-[#090d1a]/18 via-transparent to-[#090d1a]/34"></div>
+</div>
+<div class="max-w-[1280px] mx-auto px-8 relative z-10 w-full flex justify-center">
+<div class="max-w-4xl text-center">
+<h2 class="font-h2-subtitle text-h2-subtitle text-brand-gold mb-4 uppercase">Atención Especializada</h2>
+<h1 class="font-display-hero text-display-hero text-white mb-8">Contáctanos</h1>
+<p class="font-body-lg text-body-lg text-white/80 max-w-2xl mx-auto">
+                    Estamos aquí para resolver tus dudas y acompañarte en tu proceso de transformación con la máxima excelencia médica y calidez humana.
+                </p>
+</div>
+</div>
+</header>
+<!-- Contact & Form Section -->
+<section class="py-section-padding-y bg-[#f5f2ed]">
+<div class="max-w-[1280px] mx-auto px-8">
+<div class="space-y-12">
+<div class="relative overflow-hidden rounded-2xl min-h-[360px] lg:min-h-[400px] shadow-[0_28px_60px_rgba(9,13,26,0.14)] w-full">
+<img class="absolute inset-0 w-full h-full object-cover contact-hero-img" src="../assets/images/contactanos/consulta-doctor-paciente.avif" alt="Doctor and patient consultation"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#090d1a]/94 via-[#090d1a]/60 to-transparent"></div>
+<div class="absolute inset-0 contact-hero-vignette"></div>
+<div class="absolute inset-x-0 bottom-0 p-8 md:p-10 lg:p-12 text-white max-w-3xl">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-[#7ec8be] mb-2">Respuesta rápida</p>
+<h3 class="font-h1 text-3xl md:text-4xl mb-3 max-w-full">Atención personalizada desde el primer contacto</h3>
+<p class="font-body-md text-white/82 max-w-full">Cuéntanos tu caso y te orientamos con claridad sobre el siguiente paso clínico.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+<!-- Information Column -->
+<div class="lg:col-span-5 space-y-8">
+<div class="rounded-2xl bg-white border border-[#ddd5c8] shadow-[0_18px_40px_rgba(9,13,26,0.06)] overflow-hidden">
+<div class="px-6 py-5 border-b border-[#e8dfd2]">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 mb-2">Contacto directo</p>
+<h4 class="font-h1 text-2xl text-[#0d1525]">Escríbenos o llámanos</h4>
+</div>
+<div class="divide-y divide-[#e8dfd2]">
+<div class="flex items-center gap-4 px-6 py-5">
+<div class="w-11 h-11 rounded-full bg-[#7ec8be]/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[#1a9e94]">call</span>
+</div>
+<div>
+<h3 class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 uppercase mb-1">Teléfono</h3>
+<p class="font-body-md text-[#0d1525]">+52 (55) 1234 5678</p>
+</div>
+</div>
+<div class="flex items-center gap-4 px-6 py-5">
+<div class="w-11 h-11 rounded-full bg-[#c9a96e]/12 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[#c9a96e]">chat</span>
+</div>
+<div>
+<h3 class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 uppercase mb-1">WhatsApp</h3>
+<p class="font-body-md text-[#0d1525]">+52 (55) 9876 5432</p>
+</div>
+</div>
+<div class="flex items-center gap-4 px-6 py-5">
+<div class="w-11 h-11 rounded-full bg-[#7ec8be]/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[#1a9e94]">mail</span>
+</div>
+<div>
+<h3 class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 uppercase mb-1">Email</h3>
+<p class="font-body-md text-[#0d1525] break-all">contacto@ortopectus.com</p>
+</div>
+</div>
+<div class="flex items-center gap-4 px-6 py-5">
+<div class="w-11 h-11 rounded-full bg-[#c9a96e]/12 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[#c9a96e]">location_on</span>
+</div>
+<div>
+<h3 class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 uppercase mb-1">Ubicación</h3>
+<p class="font-body-md text-[#0d1525]">Av. Santa Fe 480, Lomas de Santa Fe, CDMX</p>
+</div>
+</div>
+</div>
+</div>
+<div class="rounded-2xl bg-[#0f1628] text-white p-6 border border-white/10 shadow-[0_24px_50px_rgba(9,13,26,0.18)]">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-[#7ec8be] mb-3">Compromiso ORTOPECTUS</p>
+<p class="font-body-lg text-white/85">Respuesta en menos de 24 horas, orientación clara y un proceso de valoración pensado para decidir con confianza.</p>
+</div>
+</div>
+<!-- Form Column -->
+<div class="lg:col-span-7">
+<div class="rounded-2xl bg-white border border-[#ddd5c8] shadow-[0_24px_50px_rgba(9,13,26,0.08)] p-8 md:p-12 h-full">
+<div class="flex flex-col gap-4 mb-10">
+<div>
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-slate-500 mb-2">Agenda tu valoración</p>
+<h3 class="font-h1 text-4xl text-[#0d1525]">Cuéntanos sobre tu caso</h3>
+</div>
+<p class="font-body-md text-[#0d1525]/72 max-w-2xl">Un resumen breve nos ayuda a orientarte mejor desde el primer mensaje y a responderte con el contexto adecuado.</p>
+<div class="flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-full bg-[#f5f2ed] px-4 py-2 text-[11px] tracking-[0.16em] uppercase font-label-caps text-[#0d1525]">24h respuesta</span>
+<span class="inline-flex items-center rounded-full bg-[#f5f2ed] px-4 py-2 text-[11px] tracking-[0.16em] uppercase font-label-caps text-[#0d1525]">Valoración personalizada</span>
+<span class="inline-flex items-center rounded-full bg-[#f5f2ed] px-4 py-2 text-[11px] tracking-[0.16em] uppercase font-label-caps text-[#0d1525]">Atención privada</span>
+</div>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-primary-container block">Nombre Completo</label>
+<input class="w-full px-4 py-3 rounded-md border border-outline-variant focus:ring-brand-gold focus:border-brand-gold bg-surface-container-lowest transition-all" placeholder="Ej. Juan Pérez" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-primary-container block">Correo Electrónico</label>
+<input class="w-full px-4 py-3 rounded-md border border-outline-variant focus:ring-brand-gold focus:border-brand-gold bg-surface-container-lowest transition-all" placeholder="juan@ejemplo.com" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-primary-container block">Teléfono</label>
+<input class="w-full px-4 py-3 rounded-md border border-outline-variant focus:ring-brand-gold focus:border-brand-gold bg-surface-container-lowest transition-all" placeholder="55 0000 0000" type="tel"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-primary-container block">Servicio de Interés</label>
+<select class="w-full px-4 py-3 rounded-md border border-outline-variant focus:ring-brand-gold focus:border-brand-gold bg-surface-container-lowest transition-all">
+<option>Cirugía Torácica</option>
+<option>Pectus Excavatum</option>
+<option>Cirugía Estética</option>
+<option>Consulta de Valoración</option>
+</select>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-primary-container block">Mensaje / Dudas</label>
+<textarea class="w-full px-4 py-3 rounded-md border border-outline-variant focus:ring-brand-gold focus:border-brand-gold bg-surface-container-lowest transition-all" placeholder="¿Cómo podemos ayudarte?" rows="6"></textarea>
+</div>
+<button class="w-full bg-brand-gold text-white font-label-caps text-label-caps py-4 rounded-full hover:shadow-lg transition-all flex items-center justify-center gap-2 group" type="submit">
+Enviar Solicitud
+<span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+<div class="mt-24 pt-4 border-t border-[#ddd5c8]/70">
+<div class="text-center max-w-3xl mx-auto mb-8">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-[#7ec8be] mb-3">Ubicación</p>
+<h3 class="font-h1 text-4xl text-[#0d1525] mb-4">Visítanos en una zona médica de fácil acceso</h3>
+<p class="font-body-md text-[#0d1525]/72">La consulta se realiza en un entorno discreto, cómodo y pensado para una experiencia clínica tranquila.</p>
+</div>
+<div class="max-w-3xl mx-auto mb-6 flex items-center justify-center">
+<div class="inline-flex items-center gap-3 rounded-full bg-white border border-[#ddd5c8] px-5 py-3 shadow-[0_12px_24px_rgba(9,13,26,0.06)]">
+<span class="material-symbols-outlined text-[#7ec8be]">location_on</span>
+<span class="font-body-md text-[#0d1525]">Av. Santa Fe 480, Lomas de Santa Fe, CDMX</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<div class="lg:col-span-4 rounded-3xl overflow-hidden bg-[#0f1628] relative min-h-[460px] shadow-[0_24px_50px_rgba(9,13,26,0.10)]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-80" src="../assets/images/contactanos/recepcion-moderna.avif" alt="Clinic reception and location visual"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#090d1a]/90 via-[#090d1a]/44 to-transparent"></div>
+<div class="absolute inset-x-0 bottom-0 p-6 text-white">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-[#7ec8be] mb-2">Entorno discreto</p>
+<p class="font-body-md text-white/82">Recepción moderna y ambiente clínico pensado para una visita sin fricciones.</p>
+</div>
+</div>
+<div class="lg:col-span-8 rounded-3xl overflow-hidden bg-white border border-[#ddd5c8] shadow-[0_24px_50px_rgba(9,13,26,0.08)] relative min-h-[460px]">
+<iframe
+class="absolute inset-0 w-full h-full"
+title="Google Maps - Madrid, Spain"
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade"
+src="https://www.google.com/maps?q=Madrid,+Spain&output=embed"></iframe>
+<div class="absolute inset-0 bg-gradient-to-t from-[#090d1a]/18 via-transparent to-transparent pointer-events-none"></div>
+<div class="absolute right-4 bottom-4 md:right-6 md:bottom-6 z-10">
+<a class="inline-flex items-center gap-2 rounded-full bg-[#090d1a]/90 px-4 py-3 text-[11px] tracking-[0.18em] uppercase font-label-caps text-white border border-white/15 backdrop-blur-md" href="https://maps.google.com/?q=Madrid,+Spain" target="_blank" rel="noopener noreferrer">
+Abrir en Google Maps
+<span class="material-symbols-outlined text-[18px]">north_east</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="py-section-padding-y bg-[#f5f2ed]">
+<div class="max-w-[1280px] mx-auto px-8">
+<div class="relative overflow-hidden rounded-3xl min-h-[360px] lg:min-h-[420px] shadow-[0_28px_60px_rgba(9,13,26,0.14)]">
+<img class="absolute inset-0 w-full h-full object-cover" src="../assets/images/contactanos/plan-tratamiento.avif" alt="Treatment planning consultation background"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#090d1a]/90 via-[#090d1a]/72 to-[#090d1a]/42"></div>
+<div class="absolute inset-0 contact-hero-vignette"></div>
+<div class="relative z-10 h-full flex items-center">
+<div class="px-8 md:px-12 lg:px-16 py-12 md:py-16 max-w-3xl text-white">
+<p class="font-label-caps text-[11px] tracking-[0.18em] text-[#7ec8be] mb-4">Agenda tu valoración</p>
+<h2 class="font-h1 text-4xl md:text-5xl lg:text-6xl mb-6">Agenda tu valoración especializada</h2>
+<p class="font-body-lg max-w-2xl mb-10 text-white/82">Si prefieres, envíanos tu caso primero y coordinamos el paso más conveniente para tu atención.</p>
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+<a class="inline-flex items-center justify-center bg-[#c9a96e] text-[#090d1a] font-label-caps text-[11px] tracking-[0.18em] px-8 py-4 rounded-full hover:scale-[1.02] transition-transform" href="contacto.html">Agendar Valoración</a>
+<a class="inline-flex items-center justify-center border border-white/30 text-white font-label-caps text-[11px] tracking-[0.18em] px-8 py-4 rounded-full hover:bg-white/10 transition-colors" href="mailto:contacto@ortopectus.com">Enviar Mensaje</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-slate-950 pt-20 pb-10 px-8 w-full border-t border-amber-500/20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-[1280px] mx-auto">
+<div>
+<span class="font-serif text-xl text-white tracking-widest mb-4 block">ORTOPECTUS</span>
+<p class="font-sans text-slate-400 text-sm leading-relaxed">Especialistas en deformidades torácicas, reconstrucción, trauma y estética funcional con técnicas de mínima invasión.</p>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Navegación</h4>
+<ul class="space-y-3">
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="index.html">Inicio</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="servicios.html">Servicios</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="nosotros.html">Nosotros</a></li>
+<li><a class="font-sans text-slate-400 hover:text-amber-500 transition-colors text-sm" href="contacto.html">Contacto</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Especialidades</h4>
+<ul class="space-y-3">
+<li class="font-sans text-slate-400 text-sm">Pectus Excavatum y Carinatum</li>
+<li class="font-sans text-slate-400 text-sm">Síndrome de Poland</li>
+<li class="font-sans text-slate-400 text-sm">Reconstrucción y Trauma</li>
+<li class="font-sans text-slate-400 text-sm">Injertos y Remodelación</li>
+<li class="font-sans text-slate-400 text-sm">Dolor e Hiperhidrosis</li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-medium mb-6 uppercase tracking-wider text-xs">Contacto</h4>
+<ul class="space-y-3 text-slate-400 text-sm">
+<li>+52 (55) 1234 5678</li>
+<li>contacto@ortopectus.com</li>
+<li>Ciudad de México, México</li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-sans text-slate-500 text-xs text-center md:text-left">© 2025 ORTOPECTUS. Todos los derechos reservados.</p>
+<div class="flex gap-6 text-[10px] uppercase tracking-widest text-slate-600">
+<span>Aviso de Privacidad</span>
+<span>Términos y Condiciones</span>
+</div>
+</div>
+</footer>
+<script>
+(() => {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+  const hero = document.querySelector('.js-hero');
+  let lastY = window.scrollY;
+  let ticking = false;
+  const updateNav = () => {
+    const y = window.scrollY;
+    const heroLimit = hero ? Math.max(120, hero.offsetTop + hero.offsetHeight - 120) : 120;
+    nav.classList.toggle('is-solid', y > heroLimit);
+    if (y <= 20) nav.classList.remove('is-hidden');
+    else if (y > lastY + 6) nav.classList.add('is-hidden');
+    else if (y < lastY - 6) nav.classList.remove('is-hidden');
+    lastY = y;
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateNav);
+      ticking = true;
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateNav);
+  updateNav();
+})();
+</script>
+</body></html>
